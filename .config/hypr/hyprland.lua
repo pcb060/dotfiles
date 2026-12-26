@@ -64,6 +64,12 @@ hl.env("XCURSOR_SIZE", 24)
 hl.env("HYPRCURSOR_THEME", "capitaine-cursors")
 hl.env("HYPRCURSOR_SIZE", 24)
 
+local home = os.getenv("HOME")
+local path_env = os.getenv("PATH") or ""
+if not (":" .. path_env .. ":"):find(":" .. home .. "/.local/bin:", 1, true) then
+    hl.env("PATH", home .. "/.local/bin:" .. path_env)
+end
+
 --------------
 ---- INPUT ---
 --------------
