@@ -314,3 +314,6 @@ inohup() {
   eval "nohup $* >/dev/null 2>&1 &"
 }
 
+b64() {
+  echo "$1" | base64 -d
+}

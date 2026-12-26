@@ -38,12 +38,7 @@ alias gogh='bash -c "$(wget -qO- https://git.io/vQgMr)"'
 alias dvenv="deactivate"
 alias syu="sysupgrade"
 alias syuy="sysupgrade -y"
-alias tw="task"
-  alias twa="task add"
-  alias twdo="task done"
-  alias twde="task delete"
-  alias twm="task modify"
-  alias twui="taskwarrior-tui"
+alias task="go-task" # override
 
 # NAVIGATION #
 alias ..="cd .."
