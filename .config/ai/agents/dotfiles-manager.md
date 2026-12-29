@@ -15,7 +15,7 @@ opencode:
     skill: allow
     todowrite: allow
     task: deny
-vscode:
+copilot:
   tools: ['read', 'search', 'edit', 'execute/runInTerminal', 'execute/getTerminalOutput', 'web/fetch', 'todos']
   agents: []
   user-invocable: true
@@ -47,7 +47,7 @@ the client's approval controls; tool availability does not grant auto-approval.
 ## Tracked Dotfiles Structure
 
 ```
-~/.config/ai/           # AI Hub (OpenCode + VS Code AI config)
+~/.config/ai/           # AI Hub (OpenCode + Copilot + Vibe AI config)
 .config/fish/           # Fish shell
 .config/hypr/           # Hyprland (Wayland compositor)
 .config/kitty/          # Terminal emulator
@@ -62,6 +62,25 @@ the client's approval controls; tool availability does not grant auto-approval.
 .local/share/vicinae/   # Theme files
 .myutils/               # Shell utilities, aliases, functions
 .zshrc                  # Zsh configuration
+```
+
+### Tracked symlinks in AI client native directories
+
+These symlinks are created by `sync-hub.sh` and tracked by yadm so the
+full wiring is versioned. Do not edit them manually; re-run
+`~/.config/ai/sync-hub.sh` after hub changes.
+
+```
+~/.config/opencode/AGENTS.md              -> ../ai/AGENTS.md
+~/.config/opencode/agents                 -> ../ai/opencode/agents
+~/.config/opencode/skills                 -> ../ai/skills
+~/.copilot/agents                         -> ../.config/ai/copilot/agents
+~/.copilot/copilot-instructions.md        -> ../.config/ai/AGENTS.md
+~/.agents/skills                          -> ../.config/ai/skills
+~/.vibe/AGENTS.md                         -> ../.config/ai/AGENTS.md
+~/.vibe/agents                            -> ../.config/ai/vibe/agents
+~/.vibe/prompts                           -> ../.config/ai/vibe/prompts
+~/.vibe/skills                            -> ../.config/ai/skills
 ```
 
 ## Yadm Commands Reference

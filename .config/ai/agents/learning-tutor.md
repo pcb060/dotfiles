@@ -15,7 +15,7 @@ opencode:
     skill: allow
     todowrite: ask
     task: deny
-vscode:
+copilot:
   tools: ['read', 'search', 'execute/runInTerminal', 'execute/getTerminalOutput', 'web/fetch', 'todos']
   agents: []
   user-invocable: true
