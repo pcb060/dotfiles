@@ -40,7 +40,7 @@ class SyncHubTests(unittest.TestCase):
         self.sync()
         for source in (self.hub / 'agents').glob('*.md'):
             source_body = source.read_text().split('\n---\n', 1)[1]
-            for client, suffix in (('opencode', '.md'), ('vscode', '.agent.md')):
+            for client, suffix in (('opencode', '.md'), ('copilot', '.agent.md')):
                 target = self.hub / client / 'agents' / (source.stem + suffix)
                 self.assertFalse(target.is_symlink())
                 header, body = target.read_text().split('\n---\n', 1)
@@ -55,11 +55,24 @@ class SyncHubTests(unittest.TestCase):
                     self.assertIn('\ntools:', header)
                     self.assertNotIn('\npermission:', header)
                     self.assertNotIn('\nmodel:', header)
-        tutor = (self.hub / 'vscode/agents/learning-tutor.agent.md').read_text()
+        tutor = (self.hub / 'copilot/agents/learning-tutor.agent.md').read_text()
         self.assertNotIn("'edit'", tutor.split('\n---\n', 1)[0])
-        instructions = (self.hub / 'vscode/instructions/general.instructions.md').read_text()
-        self.assertTrue(instructions.startswith("---\napplyTo: '**'\n---\n"))
-        self.assertTrue(instructions.endswith((self.hub / 'AGENTS.md').read_text()))
+
+    def test_copilot_harness_native_symlinks(self):
+        self.sync()
+        copilot = self.home / '.copilot'
+        agents_link = copilot / 'agents'
+        self.assertTrue(agents_link.is_symlink())
+        self.assertEqual(agents_link.resolve(), self.hub / 'copilot/agents')
+        instructions = copilot / 'copilot-instructions.md'
+        self.assertTrue(instructions.is_symlink())
+        self.assertEqual(instructions.resolve(), self.hub / 'AGENTS.md')
+        self.assertEqual(instructions.read_text(), (self.hub / 'AGENTS.md').read_text())
+        skills_link = self.home / '.agents/skills'
+        self.assertTrue(skills_link.is_symlink())
+        self.assertEqual(skills_link.resolve(), self.hub / 'skills')
+        for skill in (self.hub / 'skills').iterdir():
+            self.assertTrue((skills_link / skill.name / 'SKILL.md').exists())
 
     def test_settings_are_untouched_and_absence_is_allowed(self):
         self.sync()
@@ -93,32 +106,38 @@ class SyncHubTests(unittest.TestCase):
         opencode.mkdir(parents=True)
         (opencode / 'agents').symlink_to('../ai/agents')
         for source in (self.hub / 'agents').glob('*.md'):
-            target = self.hub / 'vscode/agents' / (source.stem + '.agent.md')
+            target = self.hub / 'copilot/agents' / (source.stem + '.agent.md')
             target.parent.mkdir(parents=True, exist_ok=True)
             target.symlink_to('../../agents/' + source.name)
-        instructions = self.hub / 'vscode/instructions/general.instructions.md'
-        instructions.parent.mkdir(parents=True)
-        instructions.symlink_to('../../AGENTS.md')
+        legacy = self.hub / 'vscode/agents'
+        legacy.mkdir(parents=True)
+        (legacy / 'learning-tutor.agent.md').write_text(MARKER + '\nold\n')
         self.sync()
-        self.assertFalse(instructions.is_symlink())
         self.assertEqual((opencode / 'agents').resolve(), self.hub / 'opencode/agents')
         self.assertTrue((self.hub / 'agents/learning-tutor.md').exists())
+        self.assertFalse((legacy / 'learning-tutor.agent.md').exists())
+        self.assertFalse((self.hub / 'vscode').exists())
 
     def test_removes_obsolete_generated_agents_and_broken_skill_links(self):
         self.sync()
         (self.hub / 'agents/learning-tutor.md').unlink()
-        obsolete = self.hub / 'vscode/skills/obsolete'
-        obsolete.symlink_to('../../skills/obsolete')
+        dead = self.home / '.agents/orphan'
+        dead.symlink_to('../.config/ai/skills/obsolete')
+        legacy = self.hub / 'vscode/skills/legacy'
+        legacy.parent.mkdir(parents=True)
+        legacy.symlink_to('../../skills/tdd')
         unrelated = self.hub / 'vscode/agents/notes.txt'
+        unrelated.parent.mkdir(parents=True)
         unrelated.write_text('Do not delete me.\n')
         self.sync()
         self.assertFalse((self.hub / 'opencode/agents/learning-tutor.md').exists())
-        self.assertFalse((self.hub / 'vscode/agents/learning-tutor.agent.md').exists())
-        self.assertFalse(obsolete.is_symlink())
+        self.assertFalse((self.hub / 'copilot/agents/learning-tutor.agent.md').exists())
+        self.assertFalse(dead.is_symlink())
+        self.assertFalse(legacy.is_symlink())
         self.assertTrue(unrelated.exists())
 
     def test_refuses_to_overwrite_unmanaged_agents(self):
-        target = self.hub / 'vscode/agents/learning-tutor.agent.md'
+        target = self.hub / 'copilot/agents/learning-tutor.agent.md'
         target.parent.mkdir(parents=True)
         target.write_text('User-owned content\n')
         result = self.sync(success=False)
@@ -131,7 +150,7 @@ class SyncHubTests(unittest.TestCase):
         result = self.sync(success=False)
         self.assertIn('Unsupported hub header', result.stderr)
         self.assertFalse((self.hub / 'opencode').exists())
-        self.assertFalse((self.hub / 'vscode').exists())
+        self.assertFalse((self.hub / 'copilot').exists())
 
 
 if __name__ == '__main__':
