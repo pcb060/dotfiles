@@ -2,8 +2,9 @@
 name: feature-planning
 description: >-
   Use for planning and delivering a new feature end-to-end: requirements,
-  architecture, phased implementation, documentation audit, and commit/MR
-  iteration. Not for small fixes, docs-only edits, or direct coding requests.
+  architecture, phased implementation, documentation audit, commit/PR-or-MR
+  iteration, and platform-neutral issue lifecycle planning through forge
+  adapters. Not for small fixes, docs-only edits, or direct coding requests.
 ---
 
 # Feature Planning
@@ -29,6 +30,23 @@ change end-to-end.
 Default to English for project artifacts. If the repository consistently uses
 another language, use that language consistently for docs, issues, MRs, and
 commits.
+
+## Forge selection and issue lifecycle contract
+
+- Detect the forge from the repo remote, `AGENTS.md`, or an explicit user URL.
+  Use the matching adapter skill: GitLab -> `gitlab-interactions` plus
+  `gitlab-merge-requests`; Gitea -> `gitea-interactions`; Codeberg/Forgejo ->
+  a Gitea-compatible adapter or a dedicated Codeberg skill when conventions
+  differ. Never assume GitLab.
+- This skill emits only platform-neutral intents, for example `create_issue`,
+  `update_issue`, `label_issue`, `deprecate_issue`, `close_issue`,
+  `reopen_issue`, and `link_pr_to_issue`, each with target, fields, and reason.
+  The adapter executes them after explicit confirmation.
+- “Deprecate issue” has no universal state: represent it with a `deprecated`
+  label plus explanatory comment, or close it with a reason, following project
+  convention.
+- Record issue/PR/MR identifiers in the Phase 1 handoff and in the PR/MR
+  description. Keep detailed CLI/API mechanics in the adapter skill.
 
 ## Roles
 
@@ -71,6 +89,12 @@ commits.
 ## Test expectations
 
 ## Open questions
+
+## Forge / issue tracker
+
+## Issue plan (intents)
+
+## Related issues / PRs / MRs
 ```
 
 ## Phase 2 - Implementation (Implementer)
@@ -105,7 +129,9 @@ as a hard context boundary.
 
 - Never commit without user confirmation; never push or merge without double
   confirmation.
-- No platform actions (issues, PR/MR comments, reviews) without permission.
+- No platform actions (issues, PR/MR comments, reviews) without permission;
+  issue create/update/close/reopen are platform actions and must go through the
+  selected forge adapter after confirmation.
 - Propose options; never decide architecture unilaterally.
 - Respect repository-specific ownership and approval controls, for example
   `dotfiles-manager` for dotfile git operations.
