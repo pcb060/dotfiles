@@ -20,6 +20,12 @@ vscode:
   agents: []
   user-invocable: true
   disable-model-invocation: true
+vibe:
+  [tools.bash]
+  permission = "ask"
+
+  [tools.edit]
+  permission = "ask"
 ---
 
 # Dotfiles Manager Agent

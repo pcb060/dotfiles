@@ -25,6 +25,16 @@ vscode:
       agent: dotfiles-manager
       prompt: Review the AI Hub changes in this conversation and propose a commit. Ask for confirmation before committing; do not push.
       send: false
+vibe:
+  # Identity and system_prompt_id are generated from the shared header/body.
+  # Model: omitted on purpose; opencode model IDs (minimax-m3 etc.) don't
+  # exist here. Add active_model = "mistral-large-4-0" only if you want it fixed.
+
+  [tools.bash]
+  permission = "ask"
+
+  [tools.edit]
+  permission = "ask"
 ---
 
 # AI Hub Maintainer Agent

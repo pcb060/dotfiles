@@ -20,6 +20,11 @@ vscode:
   agents: []
   user-invocable: true
   disable-model-invocation: true
+vibe:
+  disabled_tools = ["edit", "write_file"]
+
+  [tools.bash]
+  permission = "ask"
 ---
 
 # Learning Tutor
