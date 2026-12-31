@@ -1,7 +1,7 @@
 require("lazy").setup({
     {
         "AstroNvim/AstroNvim",
-        version = "^5",            -- Remove version tracking to elect for nightly AstroNvim
+        -- version = "^5", -- unpinned 2026-12-31: track nightly (v7) for Neovim 0.13 compat
         import = "astronvim.plugins",
         opts = {                   -- AstroNvim options must be set here with the `import` key
             mapleader = " ",       -- This ensures the leader key must be configured before Lazy is set up
