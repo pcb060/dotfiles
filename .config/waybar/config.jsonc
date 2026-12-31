@@ -27,6 +27,8 @@
 
   "hyprland/window": {
     "max-length": 50,
+    "tooltip": true,
+    "tooltip-format": "{title}",
     "rewrite": {
       "sidebery(.*)": "$1"
     }

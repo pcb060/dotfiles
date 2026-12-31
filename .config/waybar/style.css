@@ -5,8 +5,7 @@
 window#waybar {
     font-family: "FantasqueSansM Nerd Font Propo";
     font-size: 14px;
-    border-radius: 12px;
-    background-color: @bg;
+    background: transparent;
     color: @fg;
 }
 
@@ -40,32 +39,49 @@ window#waybar.hidden {
 #workspaces button {
     padding: 0 7px;
     color: @fg2;
+    background-color: transparent;
+    border: 0;
     border-radius: 0;
     border-bottom: 2px solid transparent;
 }
 
 #workspaces button:hover {
     color: @fg;
-    border: 0;
-    border-top: 2px solid @yellow;
-}
-
-#workspaces button.active {
     background-color: @bg2;
-    color: @yellow;
-    border-bottom: 2px solid @yellow;
-    font-weight: 800;
+    border-bottom-color: @blue;
 }
 
-#workspaces button.urgent {
+#workspaces button.active,
+#workspaces button.active:hover {
+    background-color: @bg3;
+    color: @yellow;
+    border-bottom-color: @yellow;
+}
+
+#workspaces button.urgent,
+#workspaces button.urgent:hover {
     background-color: @orange;
     color: @bg;
+    border-bottom-color: @orange;
 }
 
 /* ── Window title ──────────────────────────────────────────── */
 
 #window {
-    font-size: 12px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+window#waybar.empty .modules-center {
+    background-color: transparent;
+    padding: 0;
+}
+
+window#waybar.empty #window {
+    opacity: 0;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
 }
 
 /* ── Clock ─────────────────────────────────────────────────── */
