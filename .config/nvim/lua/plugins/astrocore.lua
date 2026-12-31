@@ -25,6 +25,11 @@ return {
     -- passed to `vim.filetype.add`
     filetypes = {
     },
+    -- Treesitter parsers to keep installed (AstroNvim v7: ensure_installed
+    -- moved from the nvim-treesitter plugin opts to astrocore opts)
+    treesitter = {
+      ensure_installed = { "lua", "vim" },
+    },
     -- vim options can be configured here
     options = {
       opt = { -- vim.opt.<key>
