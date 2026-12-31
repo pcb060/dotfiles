@@ -316,7 +316,7 @@ hl.config({
 
 -- Refer to https://wiki.hypr.land/Configuring/Variables/
 
-require("themes.vitesse-dark")
+require("themes.everforest-dark-hard")
 
 hl.config({
     general = {

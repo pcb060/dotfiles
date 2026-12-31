@@ -5,6 +5,6 @@ return {
     version = false,
     lazy = false,
     priority = 1000,
-    opts = {},
+    opts = { background = "hard" },
   },
 }

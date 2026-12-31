@@ -1,0 +1,63 @@
+[meta]
+version = 1
+name = "Everforest Dark Hard"
+description = "Everforest Dark Hard palette for Vicinae"
+variant = "dark"
+inherits = "vicinae-dark"
+
+[colors.core]
+accent = "#a7c080"
+accent_foreground = "#272e33"
+background = "#272e33"
+foreground = "#d3c6aa"
+secondary_background = "#2e383c"
+border = "#414b50"
+
+[colors.accents]
+blue = "#7fbbb3"
+green = "#a7c080"
+magenta = "#d699b6"
+orange = "#e69875"
+red = "#e67e80"
+yellow = "#dbbc7f"
+cyan = "#83c092"
+purple = "#d699b6"
+
+[colors.text]
+default = "#d3c6aa"
+muted = "#859289"
+danger = "#e67e80"
+success = "#a7c080"
+placeholder = "#7a8478"
+selection = { background = "#a7c080", foreground = "#272e33" }
+
+[colors.text.links]
+default = "#7fbbb3"
+visited = "#d699b6"
+
+[colors.input]
+border = "#414b50"
+border_focus = "#a7c080"
+border_error = "#e67e80"
+
+[colors.list.item.hover]
+foreground = "#ffffff"
+secondary_foreground = "#859289"
+
+[colors.list.item.selection]
+background = "#374145"
+foreground = "#ffffff"
+secondary_background = "#374145"
+secondary_foreground = "#a7c080"
+
+[colors.grid.item]
+background = "#2e383c"
+hover = { outline = "#a7c080" }
+selection = { outline = "#a7c080" }
+
+[colors.scrollbars]
+background = "#2e383c"
+
+[colors.loading]
+bar = "#a7c080"
+spinner = "#a7c080"
